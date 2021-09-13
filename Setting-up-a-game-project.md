@@ -7,8 +7,8 @@
 * [Setting up your main function, and your game!](#setting-up-your-main-function-and-your-game)
     * [Minimal game code](#minimal-game-code)
 * [Making the engine aware of your game](#making-the-engine-aware-of-your-game)
-* [First build / Importing the project](#first-build-importing-the-project)
-    * [Using CMake directly - Visual Studio method](#using-cmake-directly-visual-Studio-method)
+* [First build / Importing the project](#first-build--importing-the-project)
+    * [Using CMake directly - Visual Studio method](#using-cmake-directly---visual-Studio-method)
     * [Using CLion](#using-clion)
     * [Result](#result)
 
