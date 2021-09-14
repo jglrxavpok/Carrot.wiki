@@ -28,7 +28,7 @@ At this point, the engine will create a render graph describing how the game is 
 1. Poll events
 2. Tick the entire engine (& game) via 0.01666666s increments (60Hz)
 3. Prepare rendering. Calls `CarrotGame::onFrame(Carrot::Render::Context)`
-4. Record the main command buffer sent (to Vulkan later) by executing the main render graph. Calls `CarrotGame::recordGBufferPass(vk::RenderPass pass, Carrot::Render::Context renderContext, vk::CommandBuffer& commands)`
+4. Record the main command buffer (sent to Vulkan later) by executing the main render graph. Calls `CarrotGame::recordGBufferPass(vk::RenderPass pass, Carrot::Render::Context renderContext, vk::CommandBuffer& commands)`
 5. Send the recorded command buffer to Vulkan and trigger rendering on the GPU.
 
 # De-initialisation
