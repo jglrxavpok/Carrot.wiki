@@ -1,5 +1,5 @@
 # Lifecycle
-
+In order:
 * [Initialisation](#initialisation)
     * [Engine initialisation](#engine-initialisation)
     * [Game initialisation](#game-initialisation)
