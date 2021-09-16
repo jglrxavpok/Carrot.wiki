@@ -179,7 +179,7 @@ public:
 In *one* `.cpp` file (for instance `src/main.cpp`), add this following function definition:
 ```c++
 void Carrot::Engine::initGame() {
-    game = make_unique<WikiExampleGame>(*this);
+    game = std::make_unique<WikiExampleGame>(*this);
 }
 ```
 
@@ -238,7 +238,7 @@ public:
 };
 
 void Carrot::Engine::initGame() {
-    game = make_unique<WikiExampleGame>(*this);
+    game = std::make_unique<WikiExampleGame>(*this);
 }
 ```
 
