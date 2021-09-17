@@ -120,31 +120,15 @@ Add these includes at the top of the file:
 Inside your `int main()` function, you will need to setup the GLFW window, start up the engine and run the main loop:
 ```c++
 int main() {
-    glfwInit();
+    Carrot::Configuration config;
+    config.applicationName = "Carrot-WikiExample";
+    config.useRaytracing = false; // Disables RayTracing support inside Carrot, requires a GPU supporting Vulkan Raytracing otherwise. 'true' by default.
+    Carrot::Engine engine{window, config};
+    engine.run();
 
-    glfwDefaultWindowHints();
-    glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
-
-    // WINDOW_WIDTH, WINDOW_HEIGHT, and WINDOW_TITLE are constants defined in <engine/constants.h>
-    NakedPtr<GLFWwindow> window = glfwCreateWindow(WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_TITLE, nullptr, nullptr);
-
-    // create new scope, as the destructor requires the window to *not* be terminated at its end
-    // otherwise this creates a DEP exception when destroying the surface provided by GLFW
-    {
-        Carrot::Configuration config;
-        config.applicationName = "Carrot-WikiExample";
-        config.useRaytracing = false; // Disables RayTracing support inside Carrot, requires a GPU supporting Vulkan Raytracing otherwise. 'true' by default.
-        Carrot::Engine engine{window, config};
-        engine.run();
-    }
-
-    glfwDestroyWindow(window.get());
-    glfwTerminate();
     return 0;
 }
 ```
-You may think this initialisation is a bit too verbose. And you would be right, this is something that needs to be simplified in the future.
-
 As it is now, the game will not build: you need to define a subclass of Carrot::CarrotGame and tell the engine to use it.
 
 ## Minimal game code
@@ -191,25 +175,12 @@ Full version:
 #include <engine/CarrotGame.h>
 
 int main() {
-    glfwInit();
-
-    glfwDefaultWindowHints();
-    glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
-
-    NakedPtr<GLFWwindow> window = glfwCreateWindow(WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_TITLE, nullptr, nullptr);
-
-    // create new scope, as the destructor requires the window to *not* be terminated at its end
-    // otherwise this creates a DEP exception when destroying the surface provided by GLFW
-    {
-        Carrot::Configuration config;
-        config.applicationName = "Carrot-WikiExample";
-        config.useRaytracing = false;
-        Carrot::Engine engine{window, config};
-        engine.run();
-    }
-
-    glfwDestroyWindow(window.get());
-    glfwTerminate();
+    Carrot::Configuration config;
+    config.applicationName = "Carrot-WikiExample";
+    config.useRaytracing = false;
+    Carrot::Engine engine{window, config};
+    engine.run();
+    
     return 0;
 }
 
