@@ -123,7 +123,7 @@ int main() {
     Carrot::Configuration config;
     config.applicationName = "Carrot-WikiExample";
     config.useRaytracing = false; // Disables RayTracing support inside Carrot, requires a GPU supporting Vulkan Raytracing otherwise. 'true' by default.
-    Carrot::Engine engine{window, config};
+    Carrot::Engine engine{config};
     engine.run();
 
     return 0;
@@ -178,7 +178,7 @@ int main() {
     Carrot::Configuration config;
     config.applicationName = "Carrot-WikiExample";
     config.useRaytracing = false;
-    Carrot::Engine engine{window, config};
+    Carrot::Engine engine{config};
     engine.run();
     
     return 0;
