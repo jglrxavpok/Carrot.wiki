@@ -33,7 +33,7 @@ Depending on your Internet connection, this may take a few minutes.
 If you do not want to make a VR game, you can skip this part. You can always do it later if you change your mind.
 
 Go into `Engine/thirdparty/OpenXR-SDK-Source`. 
-Create a subdirectory `build/win64` (replace `win64` by your platform), cd into it and launch `cmake -G "Visual Studio 2019 6" -A x64 ../..` (you can replace `Visual Studio 2019 6` with your generator of choice if you know how to build with it).
+Create a subdirectory `build/win64` (replace `win64` by your platform), cd into it and launch `cmake -G "Visual Studio 2019 6" -A x64 ../..` (you can replace `Visual Studio 16 2019` with your generator of choice if you know how to build with it).
 
 If you are on Windows and selected the Visual Studio CMake generator, open the generated solution `OPENXR.sln` inside build/win64 and build via Visual Studio.
 
