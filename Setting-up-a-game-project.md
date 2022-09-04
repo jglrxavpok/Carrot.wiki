@@ -37,6 +37,8 @@ Create a subdirectory `build/win64` (replace `win64` by your platform), cd into 
 
 If you are on Windows and selected the Visual Studio CMake generator, open the generated solution `OPENXR.sln` inside build/win64 and build via Visual Studio.
 
+You will then need to build OpenXR-Hpp, see the information there: [https://github.com/KhronosGroup/OpenXR-Hpp](https://github.com/KhronosGroup/OpenXR-Hpp)
+
 # Setting up your CMake project
 Create a `CMakeLists.txt` file in your root directory.
 Add the 'Engine' subdirectory as a subproject: `add_subdirectory(Engine)`
